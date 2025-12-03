@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>NewRoots - Forum</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <!-- Styles & scripts -->
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="auth.js"></script>
+    <script defer src="forum.js"></script>
+    <script defer src="navbar.js"></script>
+  </head>
+
+  <body data-theme="light" data-protected-page="false">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="sidebar">
+    <h3>Navigation</h3>
+
+    <a href="index.html" aria-current="page">Forum</a>
+    <a href="faq.html">FAQ</a>
+    <a href="embassy.html">Embassy Finder</a>
+    <a href="visa.html" data-protected="true">Visa Tracker</a>
+    <a href="games.html" data-protected="true">Games</a>
+    <a href="documents.html" data-protected="true">Documents</a>
+    <a href="generator.html" data-protected="true">Doc Generator</a>
+    <a href="avatars.html" data-protected="true">Edit Avatar</a>
+    <a href="admin.html" data-protected="true">Admin</a>
+  </div>
+
+  <!-- TOP NAVBAR -->
+ <nav class="nr-nav">
+    <div class="nr-nav-inner">
+
+      <!-- Hamburger -->
+      <div id="hamburgerBtn" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Logo -->
+      <a class="brand" href="index.html">NewRoots</a>
+
+      <!-- Search bar -->
+      <div class="top-search">
+        <input id="navSearch" type="text" placeholder="Search pages…">
+      </div>
+
+      <!-- Right side -->
+      <div class="auth">
+        <button id="themeToggle" class="theme-toggle-btn">Switch to light mode</button>
+
+        <!-- SINGLE avatar circle used by nav.js -->
+        <div class="nav-user" id="navUser">
+          <div class="nav-avatar" id="navAvatar"></div>
+        </div>
+
+        <!-- Orange Profile/Login button (auth.js can change text & href) -->
+        <a class="login-link" href="login.html" id="authRight">Profile</a>
+      </div>
+
+    </div>
+  </nav>
+
+    <!-- ===================== PAGE LAYOUT (Reddit style) ===================== -->
+    <div id="pageContent" class="page-content">
+      <main class="site">
+        <section id="forum" aria-labelledby="forum-title">
+          <div class="forum-layout">
+            <!-- LEFT COLUMN -->
+            <aside class="forum-left">
+              <div class="card">
+                <h2 id="forum-title">Forum</h2>
+                <p class="muted small">
+                  Browse communities, ask questions, and connect.
+                </p>
+
+                <div class="community-search">
+                  <input
+                    id="communitySearch"
+                    class="input"
+                    type="search"
+                    placeholder="Search communities (e.g. Housing, eVisas)…"
+                  />
+                </div>
+
+                <ul id="communityList" class="community-list"></ul>
+              </div>
+
+              <div class="card">
+                <h3>Create community</h3>
+
+                <form id="communityForm" class="forum-community-form">
+                  <label for="communityName">Name</label>
+                  <input
+                    id="communityName"
+                    type="text"
+                    required
+                    maxlength="40"
+                  />
+
+                  <label for="communityDesc">Description (optional)</label>
+                  <textarea id="communityDesc" rows="2"></textarea>
+
+                  <button type="submit" class="btn">Create</button>
+                </form>
+              </div>
+            </aside>
+
+            <!-- CENTER COLUMN -->
+            <div class="forum-center">
+              <div class="card forum-toolbar-card">
+                <div class="forum-toolbar">
+                  <div class="forum-toolbar-left">
+                    <select id="communitySelect" class="forum-select"></select>
+                    <select id="postSort" class="forum-select">
+                      <option value="hot">Hot</option>
+                      <option value="new">New</option>
+                      <option value="top">Top</option>
+                    </select>
+                  </div>
+
+                  <div class="forum-toolbar-right">
+                    <input
+                      id="postSearch"
+                      class="input"
+                      type="search"
+                      placeholder="Search posts…"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>Create a post</h3>
+
+                <form id="postForm" class="forum-post-form">
+                  <label for="postTitle">Title</label>
+                  <input id="postTitle" type="text" required maxlength="140" />
+
+                  <label for="postBody">Details (optional)</label>
+                  <textarea id="postBody" rows="3"></textarea>
+
+                  <label class="check" style="margin-top: 10px">
+                    <input type="checkbox" id="postAnon" />
+                    Post anonymously
+                  </label>
+
+                  <button type="submit" class="btn">Post</button>
+                </form>
+              </div>
+
+              <div id="postList" class="forum-posts"></div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <aside class="forum-right">
+              <div class="card">
+                <h3>People</h3>
+                <p class="muted small">Tap a person to DM.</p>
+                <ul id="peopleList" class="people-list"></ul>
+              </div>
+
+              <div class="card dm-panel">
+                <div class="dm-header">
+                  <div>
+                    <div id="dmUserName" class="dm-name">Select a user</div>
+                    <div id="dmUserHandle" class="dm-subline"></div>
+                  </div>
+                </div>
+
+                <div id="dmProfile" class="dm-profile"></div>
+
+                <div id="dmMessages" class="dm-messages">
+                  <div class="dm-empty muted small">No conversation yet.</div>
+                </div>
+
+                <form id="dmForm" class="dm-form">
+                  <input
+                    id="dmInput"
+                    type="text"
+                    placeholder="Write a message…"
+                  />
+                  <button type="submit" class="btn dm-send-btn">Send</button>
+                </form>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Verify Code</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="auth.js"></script>
+</head>
+
+<body data-protected-page="false">
+
+  <div class="card" style="max-width: 400px; margin: 2rem auto;">
+    <h2>Email Verification</h2>
+    <p id="verifyMessage" class="muted small"></p>
+
+    <label for="verifyCode" class="textInput">Enter the 6-digit code</label>
+    <input type="text" id="verifyCode" maxlength="6" placeholder="123456" />
+
+    <button class="btn" id="verifyBtn">Verify</button>
+    <p id="timer" class="muted small" style="margin-top:10px;"></p>
+
+    <button class="btn-outline" style="margin-top:10px;" onclick="window.location.href='login.html'">Return to
+      login</button>
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const verifyBtn = document.getElementById("verifyBtn");
+  const codeInput = document.getElementById("verifyCode");
+  const verifyMessage = document.getElementById("verifyMessage");
+
+  const VALID_CODE = "123456"; // demo code
+
+  verifyBtn.addEventListener("click", () => {
+    const code = codeInput.value.trim();
+    if (code !== VALID_CODE) {
+      verifyMessage.textContent = "Incorrect code.";
+      return;
+    }
+
+    const pending = JSON.parse(localStorage.getItem("pendingRegistration"));
+    if (!pending) {
+      alert("No pending registration found.");
+      return;
+    }
+
+    // Load users
+    let users = JSON.parse(localStorage.getItem("users") || "[]");
+
+    // Add new verified user with ACTIVE STATUS
+    users.push({
+      ...pending,
+      status: "Active",       // 🚀 NEW DEFAULT STATUS
+      role: "user"
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.removeItem("pendingRegistration");
+
+    verifyMessage.textContent = "Verification successful!";
+    setTimeout(() => window.location.href = "login.html", 1000);
+  });
+});
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>NewRoots - Doc Generator</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Scripts -->
+  <script defer src="auth.js"></script>
+  <script defer src="navbar.js"></script>
+</head>
+
+<body data-theme="light" data-protected-page="true">
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="sidebar">
+    <h3>Navigation</h3>
+
+    <a href="index.html">Forum</a>
+    <a href="faq.html">FAQ</a>
+    <a href="embassy.html">Embassy Finder</a>
+    <a href="visa.html" data-protected="true">Visa Tracker</a>
+    <a href="games.html" data-protected="true">Games</a>
+    <a href="documents.html" data-protected="true">Documents</a>
+    <a href="generator.html" data-protected="true" aria-current="page">Doc Generator</a>
+    <a href="avatars.html" data-protected="true">Edit Avatar</a>
+    <a href="admin.html" data-protected="true">Admin</a>
+  </div>
+
+  <!-- TOP NAVBAR -->
+ <nav class="nr-nav">
+    <div class="nr-nav-inner">
+
+      <!-- Hamburger -->
+      <div id="hamburgerBtn" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Logo -->
+      <a class="brand" href="index.html">NewRoots</a>
+
+      <!-- Search bar -->
+      <div class="top-search">
+        <input id="navSearch" type="text" placeholder="Search pages…">
+      </div>
+
+      <!-- Right side -->
+      <div class="auth">
+        <button id="themeToggle" class="theme-toggle-btn">Switch to light mode</button>
+
+        <!-- SINGLE avatar circle used by nav.js -->
+        <div class="nav-user" id="navUser">
+          <div class="nav-avatar" id="navAvatar"></div>
+        </div>
+
+        <!-- Orange Profile/Login button (auth.js can change text & href) -->
+        <a class="login-link" href="login.html" id="authRight">Profile</a>
+      </div>
+
+    </div>
+  </nav>
+  <!-- ===================== PAGE CONTENT WRAPPER ===================== -->
+  <div id="pageContent" class="page-content">
+    <main class="site">
+
+      <!-- ===================== DOC GENERATOR PAGE CONTENT ===================== -->
+      <section id="generator">
+        <div class="card">
+          <h2>Doc Generator</h2>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

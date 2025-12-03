@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>NewRoots - Visa Tracker</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Global auth / theme / nav lock -->
+  <script defer src="auth.js"></script>
+
+  <!-- Visa tracker + passport helper logic -->
+  <script defer src="visa.js"></script>
+
+  <!-- New navbar logic -->
+  <script defer src="navbar.js"></script>
+</head>
+
+<body data-theme="light" data-protected-page="true">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="sidebar">
+    <h3>Navigation</h3>
+
+    <a href="index.html">Forum</a>
+    <a href="faq.html">FAQ</a>
+    <a href="embassy.html">Embassy Finder</a>
+    <a href="visa.html" data-protected="true" aria-current="page">Visa Tracker</a>
+    <a href="games.html" data-protected="true">Games</a>
+    <a href="documents.html" data-protected="true">Documents</a>
+    <a href="generator.html" data-protected="true">Doc Generator</a>
+    <a href="avatars.html" data-protected="true">Edit Avatar</a>
+    <a href="admin.html" data-protected="true">Admin</a>
+  </div>
+
+  <!-- TOP NAVBAR -->
+ <nav class="nr-nav">
+    <div class="nr-nav-inner">
+
+      <!-- Hamburger -->
+      <div id="hamburgerBtn" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Logo -->
+      <a class="brand" href="index.html">NewRoots</a>
+
+      <!-- Search bar -->
+      <div class="top-search">
+        <input id="navSearch" type="text" placeholder="Search pages…">
+      </div>
+
+      <!-- Right side -->
+      <div class="auth">
+        <button id="themeToggle" class="theme-toggle-btn">Switch to light mode</button>
+
+        <!-- SINGLE avatar circle used by nav.js -->
+        <div class="nav-user" id="navUser">
+          <div class="nav-avatar" id="navAvatar"></div>
+        </div>
+
+        <!-- Orange Profile/Login button (auth.js can change text & href) -->
+        <a class="login-link" href="login.html" id="authRight">Profile</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE CONTENT WRAPPER ===================== -->
+  <div id="pageContent" class="page-content">
+    <main class="site">
+
+      <!-- ===================== VISA PAGE CONTENT ===================== -->
+      <section id="visa" aria-labelledby="visa-title">
+        <div class="card">
+
+          <h2 id="visa-title">Visa Tracker</h2>
+          <p class="muted small">
+            Track your visas, expiry dates and key notes in one place.
+          </p>
+
+          <!-- Alert when something is expiring soon -->
+          <div id="visaAlert" class="alert hidden">
+            ⚠ You have a visa expiring soon. Please check the details and speak to your international student office.
+          </div>
+
+          <!-- Visa Form -->
+          <form id="visaForm" class="visa-form">
+
+            <label for="visaType">Visa type</label>
+            <input
+              id="visaType"
+              type="text"
+              placeholder="e.g. Student visa (UK)"
+              required
+            >
+
+            <label for="visaCountry">Country</label>
+            <input
+              id="visaCountry"
+              type="text"
+              placeholder="e.g. United Kingdom"
+              required
+            >
+
+            <label for="visaStart">Start date</label>
+            <input
+              id="visaStart"
+              type="date"
+              required
+            >
+
+            <label for="visaEnd">Expiry date</label>
+            <input
+              id="visaEnd"
+              type="date"
+              required
+            >
+
+            <label for="reminderDays">Remind me before expiry</label>
+            <select id="reminderDays">
+              <option value="7">7 days</option>
+              <option value="30" selected>30 days</option>
+              <option value="60">60 days</option>
+              <option value="90">90 days</option>
+            </select>
+
+            <label for="visaNotes">Notes (optional)</label>
+            <textarea
+              id="visaNotes"
+              rows="2"
+              placeholder="Visa conditions, work limits, travel reminders…"
+            ></textarea>
+
+            <button type="submit" class="btn">Add Visa</button>
+          </form>
+
+          <!-- Summary Stats -->
+          <div class="visa-stats card slim">
+            <h3>Summary</h3>
+            <ul>
+              <li><strong>Total visas:</strong> <span id="totalVisas">0</span></li>
+              <li><strong>Next expiry:</strong> <span id="nextExpiry">N/A</span></li>
+              <li><strong>Average duration:</strong> <span id="avgDuration">0</span> days</li>
+            </ul>
+
+            <div class="status-legend">
+              <strong>Status legend:</strong>
+              <span class="badge status-safe">Safe</span>
+              <span class="badge status-warning">Warning</span>
+              <span class="badge status-urgent">Urgent</span>
+            </div>
+
+            <button id="exportCalendarBtn" class="btn secondary small">
+              Export next expiry to calendar (.ics)
+            </button>
+          </div>
+
+          <!-- Toolbar -->
+          <div class="visa-toolbar">
+            <input id="visaSearch" type="text" placeholder="Search by type, country or notes…">
+
+            <select id="statusFilter">
+              <option value="all">All statuses</option>
+              <option value="safe">Safe</option>
+              <option value="warning">Warning</option>
+              <option value="urgent">Urgent</option>
+            </select>
+
+            <select id="sortBy">
+              <option value="expiryAsc">Expiry: Soonest first</option>
+              <option value="expiryDesc">Expiry: Latest first</option>
+            </select>
+          </div>
+
+          <!-- Visa Table -->
+          <h3 style="margin-top:1.5rem;">Your visas</h3>
+
+          <p id="visaEmptyState" class="muted small">
+            You don’t have any visas added yet. Use the form above to add your first one.
+          </p>
+
+          <table id="visaTable" class="visa-table hidden">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Country</th>
+                <th>Start</th>
+                <th>Expiry</th>
+                <th>Days left</th>
+                <th>Status</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Filled by visa.js -->
+            </tbody>
+          </table>
+
+        </div>
+      </section>
+
+      <!-- ===================== PASSPORT TRAVEL HELPER ===================== -->
+      <section id="passport-helper" aria-labelledby="passport-helper-title">
+        <div class="card">
+
+          <h2 id="passport-helper-title">Travel with your passport</h2>
+          <p class="muted small">
+            Pick your passport to see example countries you might travel to visa-free, with eVisas, or visas on arrival.
+          </p>
+
+          <!-- Passport selector -->
+          <form class="passport-form" onsubmit="return false;">
+            <label for="passportSelect">Which passport do you hold?</label>
+            <select id="passportSelect">
+              <option value="">Select a passport…</option>
+              <!-- Top 20 nationalities (example list) -->
+              <option value="in">India</option>
+              <option value="cn">China</option>
+              <option value="ng">Nigeria</option>
+              <option value="pk">Pakistan</option>
+              <option value="bd">Bangladesh</option>
+              <option value="sa">Saudi Arabia</option>
+              <option value="ae">United Arab Emirates</option>
+              <option value="us">United States</option>
+              <option value="eu">EU / EEA</option>
+              <option value="tr">Turkey</option>
+              <option value="my">Malaysia</option>
+              <option value="hk">Hong Kong</option>
+              <option value="sg">Singapore</option>
+              <option value="gh">Ghana</option>
+              <option value="lk">Sri Lanka</option>
+              <option value="ke">Kenya</option>
+              <option value="qa">Qatar</option>
+              <option value="kw">Kuwait</option>
+              <option value="om">Oman</option>
+              <option value="eg">Egypt</option>
+            </select>
+          </form>
+
+          <!-- Passport "card" preview -->
+          <div id="passportPreview" class="passport-preview hidden">
+            <div class="passport-chip">Prototype</div>
+            <div class="passport-flag" id="passportFlag">🇬🇧</div>
+            <div class="passport-meta">
+              <p class="passport-label">Passport country</p>
+              <p class="passport-country" id="passportCountryName">United Kingdom</p>
+            </div>
+          </div>
+
+          <!-- Results list -->
+          <div id="passportResults" class="passport-results">
+            <p class="muted small">
+              Select a passport above to see example travel access.
+            </p>
+          </div>
+
+          <!-- Legend + disclaimer -->
+          <div class="passport-legend">
+            <strong>Legend:</strong>
+            <span class="badge status-safe">Visa-free</span>
+            <span class="badge status-warning">eVisa / visa on arrival</span>
+            <span class="badge status-urgent">Visa required</span>
+          </div>
+
+          <p class="muted tiny">
+            ⚠ This is a <strong>student project prototype</strong>. Travel and visa rules change often.
+            Always check official government and embassy websites before booking any travel.
+          </p>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

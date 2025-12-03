@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>NewRoots - Avatar</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Scripts -->
+  <script defer src="auth.js"></script>
+  <!-- use the correct navbar script name here: navbar.js OR nav.js -->
+  <script defer src="navbar.js"></script>
+  <!-- avatar logic for this page -->
+  <script defer src="avatar.js"></script>
+</head>
+
+<body data-theme="light" data-protected-page="true">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="sidebar">
+    <h3>Navigation</h3>
+
+    <a href="index.html">Forum</a>
+    <a href="faq.html">FAQ</a>
+    <a href="embassy.html">Embassy Finder</a>
+    <a href="visa.html" data-protected="true">Visa Tracker</a>
+    <a href="games.html" data-protected="true">Games</a>
+    <a href="documents.html" data-protected="true">Documents</a>
+    <a href="generator.html" data-protected="true">Doc Generator</a>
+    <a href="avatars.html" data-protected="true" aria-current="page">Edit Avatar</a>
+    <a href="admin.html" data-protected="true">Admin</a>
+  </div>
+
+  <!-- TOP NAVBAR (same pattern as other pages) -->
+  <nav class="nr-nav">
+    <div class="nr-nav-inner">
+
+      <div id="hamburgerBtn" class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+
+      <a class="brand" href="index.html">NewRoots</a>
+
+      <div class="top-search">
+        <input id="navSearch" type="text" placeholder="Search pages…">
+      </div>
+
+      <div class="auth">
+        <button id="themeToggle" class="theme-toggle-btn">Switch to dark mode</button>
+
+        <!-- Single avatar circle used by nav.js -->
+        <div class="nav-user" id="navUser">
+          <div class="nav-avatar" id="navAvatar"></div>
+        </div>
+
+        <!-- Orange button – auth.js can change text/target -->
+        <a class="login-link" href="login.html" id="authRight">Profile</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- PAGE CONTENT -->
+  <div id="pageContent" class="page-content">
+    <main class="site">
+
+      <section id="avatar-builder" aria-labelledby="avatar-title">
+        <div class="card avatar-page">
+          <!-- LEFT: PREVIEW -->
+          <div class="avatar-preview-column">
+            <h2 id="avatar-title">Your Avatar</h2>
+            <p class="muted small">
+              This is how you’ll appear across NewRoots once avatar sync is enabled.
+            </p>
+
+            <div class="avatar-preview">
+              <!-- Cartoon avatar -->
+              <div class="avatar-base" id="avatarBase">
+                <div class="avatar-head">
+                  <div class="avatar-face"></div>
+                  <div class="avatar-hair"></div>
+                </div>
+                <div class="avatar-body"></div>
+              </div>
+
+              <!-- Image avatar (toggle visibility via JS) -->
+              <img id="avatarImagePreview" alt="Avatar image preview" />
+            </div>
+
+            <button type="button" class="btn-outline avatar-reset-btn" id="resetAvatarBtn">
+              Reset to default
+            </button>
+
+            <p class="muted tiny" style="margin-top:0.5rem;">
+              Changes are stored in your browser for now. In a future update, avatars will sync to your account.
+            </p>
+          </div>
+
+          <!-- RIGHT: CONTROLS -->
+          <div class="avatar-controls-column">
+            <h2>Customise your avatar</h2>
+
+            <!-- 1. Base model -->
+            <div class="avatar-section">
+              <h3>1. Base model</h3>
+              <div class="avatar-options avatar-options-row" id="baseModelGroup">
+                <label class="avatar-option-pill">
+                  <input type="radio" name="baseModel" value="neutral" checked />
+                  Neutral
+                </label>
+                <label class="avatar-option-pill">
+                  <input type="radio" name="baseModel" value="masculine" />
+                  Masculine
+                </label>
+                <label class="avatar-option-pill">
+                  <input type="radio" name="baseModel" value="feminine" />
+                  Feminine
+                </label>
+              </div>
+            </div>
+
+            <!-- 2. Complexion -->
+            <div class="avatar-section">
+              <h3>2. Complexion</h3>
+              <div class="avatar-options avatar-swatches" id="complexionGroup">
+                <label class="swatch">
+                  <input type="radio" name="complexion" value="#f5c6a5" checked />
+                  <span style="background:#f5c6a5;"></span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="complexion" value="#e0a38a" />
+                  <span style="background:#e0a38a;"></span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="complexion" value="#c58c5c" />
+                  <span style="background:#c58c5c;"></span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="complexion" value="#8d5524" />
+                  <span style="background:#8d5524;"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 3. Hairstyle -->
+            <div class="avatar-section">
+              <h3>3. Hairstyle</h3>
+              <div class="avatar-options avatar-options-row" id="hairstyleGroup">
+                <label class="avatar-option-pill">
+                  <input type="radio" name="hairstyle" value="short" checked />
+                  Short
+                </label>
+                <label class="avatar-option-pill">
+                  <input type="radio" name="hairstyle" value="medium" />
+                  Medium
+                </label>
+                <label class="avatar-option-pill">
+                  <input type="radio" name="hairstyle" value="long" />
+                  Long
+                </label>
+                <label class="avatar-option-pill">
+                  <input type="radio" name="hairstyle" value="curly" />
+                  Curly
+                </label>
+              </div>
+
+              <div class="avatar-options avatar-swatches" id="hairColorGroup" style="margin-top:0.5rem;">
+                <label class="swatch">
+                  <input type="radio" name="hairColor" value="#2d2b29" checked />
+                  <span style="background:#2d2b29;"></span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="hairColor" value="#5b4636" />
+                  <span style="background:#5b4636;"></span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="hairColor" value="#c08457" />
+                  <span style="background:#c08457;"></span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="hairColor" value="#d9b777" />
+                  <span style="background:#d9b777;"></span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="hairColor" value="#000000" />
+                  <span style="background:#000000;"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 4. Outfit -->
+            <div class="avatar-section">
+              <h3>4. Outfit</h3>
+              <div class="avatar-options avatar-swatches" id="outfitGroup">
+                <label class="swatch">
+                  <input type="radio" name="outfit" value="#2f6fed" checked />
+                  <span style="background:#2f6fed;"></span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="outfit" value="#16a34a" />
+                  <span style="background:#16a34a;"></span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="outfit" value="#f97316" />
+                  <span style="background:#f97316;"></span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="outfit" value="#4b5563" />
+                  <span style="background:#4b5563;"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 5. Upload image (optional) -->
+            <div class="avatar-section">
+              <h3>Optional: Use a profile picture</h3>
+              <p class="muted tiny">
+                You can upload a square image if you’d rather use a photo-style avatar.
+              </p>
+              <label class="btn-outline" style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;">
+                Upload image
+                <input type="file" id="avatarImageInput" accept="image/*" style="display:none;" />
+              </label>
+            </div>
+
+            <!-- Actions -->
+            <div class="avatar-actions">
+              <button type="button" class="btn" id="saveAvatarBtn" disabled>
+                Save Avatar (Coming Soon)
+              </button>
+              <span class="muted tiny">
+                Backend sync isn’t live yet – this will be enabled in a future update.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

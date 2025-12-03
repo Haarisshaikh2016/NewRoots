@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Documents — NewRoots</title>
+
+  <!-- Existing project stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Keep site scripts for auth/navbar behaviour (if present) -->
+  <script defer src="auth.js"></script>
+  <script defer src="navbar.js"></script>
+
+  <!-- This page-specific script -->
+  <script defer src="documents.js"></script>
+</head>
+
+<body data-theme="light" data-protected-page="true">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="sidebar">
+    <h3>Navigation</h3>
+
+    <a href="index.html">Forum</a>
+    <a href="faq.html">FAQ</a>
+    <a href="embassy.html">Embassy Finder</a>
+    <a href="visa.html" data-protected="true">Visa Tracker</a>
+    <a href="games.html" data-protected="true">Games</a>
+    <a href="documents.html" data-protected="true" aria-current="page">Documents</a>
+    <a href="generator.html" data-protected="true">Doc Generator</a>
+    <a href="avatars.html" data-protected="true">Edit Avatar</a>
+    <a href="admin.html" data-protected="true">Admin</a>
+  </div>
+
+  <!-- TOP NAVBAR -->
+ <nav class="nr-nav">
+    <div class="nr-nav-inner">
+
+      <!-- Hamburger -->
+      <div id="hamburgerBtn" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Logo -->
+      <a class="brand" href="index.html">NewRoots</a>
+
+      <!-- Search bar -->
+      <div class="top-search">
+        <input id="navSearch" type="text" placeholder="Search pages…">
+      </div>
+
+      <!-- Right side -->
+      <div class="auth">
+        <button id="themeToggle" class="theme-toggle-btn">Switch to light mode</button>
+
+        <!-- SINGLE avatar circle used by nav.js -->
+        <div class="nav-user" id="navUser">
+          <div class="nav-avatar" id="navAvatar"></div>
+        </div>
+
+        <!-- Orange Profile/Login button (auth.js can change text & href) -->
+        <a class="login-link" href="login.html" id="authRight">Profile</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ===== page content (keeps sidebar visible) ===== -->
+  <div id="pageContent" class="page-content">
+    <main class="site">
+
+      <!-- Security notice -->
+      <div class="notice" style="margin-top:0.8rem;">
+        <strong>Security notice:</strong>
+        Files are stored locally in your browser for this demo. Real encryption, virus scanning and verified storage will be implemented in a future update.
+      </div>
+
+      <!-- Controls row: Upload placeholder + quick actions -->
+      <div style="display:flex; gap:0.75rem; align-items:center; margin-top:1rem;">
+        <!-- Non-functional upload placeholder that allows client-side simulated uploads -->
+        <label for="fileInput" class="btn" style="display:inline-flex; align-items:center; gap:0.6rem; cursor:pointer;">
+          📤 Upload File
+          <!-- accept= limits file picker to previewable types by default (images + pdf + common docs) -->
+          <input id="fileInput" type="file" accept="image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none" />
+        </label>
+
+        <!-- Create demo file button (adds example items) -->
+        <button id="addExampleBtn" class="btn-outline">Add example files</button>
+
+        <!-- Export / Import -->
+        <button id="exportBtn" class="btn-outline">Export JSON</button>
+        <label for="importFile" class="btn-outline" style="cursor:pointer">Import JSON</label>
+        <input id="importFile" type="file" accept="application/json" style="display:none" />
+      </div>
+
+      <!-- Add / Edit Form -->
+      <div class="card" style="margin-top:1rem;">
+        <h3 id="formTitle">Add / Edit Document Metadata</h3>
+
+        <div class="doc-form" style="margin-top:0.5rem; display:grid; gap:0.6rem;">
+          <label class="textInput" for="docName">Document Name</label>
+          <input id="docName" type="text" placeholder="e.g. Passport, BRP, CAS Letter">
+
+          <label class="textInput" for="docCategory">Category</label>
+          <select id="docCategory">
+            <option>Identity</option>
+            <option>Visa</option>
+            <option>University</option>
+            <option>Accommodation</option>
+            <option>Finance</option>
+            <option>Other</option>
+          </select>
+
+          <label class="textInput" for="docExpiry">Expiry Date (optional)</label>
+          <input id="docExpiry" type="date">
+
+          <label class="textInput" for="docNotes">Notes</label>
+          <textarea id="docNotes" rows="3" placeholder="Any useful details…"></textarea>
+
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <button id="addDocBtn" class="btn">Add Document</button>
+            <button id="cancelEditBtn" class="btn-outline" style="display:none;">Cancel Edit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="card slim" style="margin-top:1rem;">
+        <input id="docSearch" class="input" type="text" placeholder="Search documents by name, category or notes…">
+      </div>
+
+      <!-- Documents list -->
+      <div id="documentsList" class="feed" style="margin-top:1rem;"></div>
+
+    </main>
+  </div>
+
+</body>
+</html>

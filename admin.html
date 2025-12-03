@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>NewRoots - Admin Dashboard</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script defer src="auth.js"></script>
+  <script defer src="admin.js"></script>
+  <script defer src="navbar.js"></script>
+</head>
+
+<body data-theme="light" data-protected-page="true">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="sidebar">
+    <h3>Navigation</h3>
+
+    <a href="index.html">Forum</a>
+    <a href="faq.html">FAQ</a>
+    <a href="embassy.html">Embassy Finder</a>
+    <a href="visa.html" data-protected="true">Visa Tracker</a>
+    <a href="games.html" data-protected="true">Games</a>
+    <a href="documents.html" data-protected="true">Documents</a>
+    <a href="generator.html" data-protected="true">Doc Generator</a>
+    <a href="avatars.html" data-protected="true">Edit Avatar</a>
+    <a href="admin.html" data-protected="true" aria-current="page">Admin</a>
+  </div>
+
+  <!-- TOP NAVBAR -->
+ <nav class="nr-nav">
+    <div class="nr-nav-inner">
+
+      <!-- Hamburger -->
+      <div id="hamburgerBtn" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Logo -->
+      <a class="brand" href="index.html">NewRoots</a>
+
+      <!-- Search bar -->
+      <div class="top-search">
+        <input id="navSearch" type="text" placeholder="Search pages…">
+      </div>
+
+      <!-- Right side -->
+      <div class="auth">
+        <button id="themeToggle" class="theme-toggle-btn">Switch to light mode</button>
+
+        <!-- SINGLE avatar circle used by nav.js -->
+        <div class="nav-user" id="navUser">
+          <div class="nav-avatar" id="navAvatar"></div>
+        </div>
+
+        <!-- Orange Profile/Login button (auth.js can change text & href) -->
+        <a class="login-link" href="login.html" id="authRight">Profile</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- PAGE CONTENT -->
+  <div id="pageContent" class="page-content">
+    <main class="site">
+
+      <section id="admin">
+        <div class="section">
+
+          <h1>Admin Dashboard</h1>
+          <p class="muted small">
+            Manage users, review posts, FAQs, and locations for the Embassy Finder.
+          </p>
+
+          <!-- USERS TABLE -->
+          <div class="card admin-users-card">
+            <h2>Users</h2>
+            <p class="muted small">
+              Suspend, reactivate, or delete user accounts (admin accounts cannot be deleted).
+            </p>
+
+            <div class="table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsers"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- POSTS TO REVIEW -->
+          <div class="card admin-posts-card">
+            <h2>Posts to review</h2>
+            <p class="muted small">
+              Example posts that could be forwarded to a legal advisor or dismissed.
+            </p>
+
+            <div id="adminReviews" class="adminreviews"></div>
+          </div>
+
+          <!-- FAQ MANAGEMENT -->
+          <div class="card admin-faq-card" style="margin-top:1rem;">
+            <h2>FAQ Questions</h2>
+            <p class="muted small">
+              Add FAQs that appear on the FAQ page, and manage existing custom FAQs.
+            </p>
+
+            <form id="adminFaqForm" style="display:grid; gap:0.6rem; margin-top:0.5rem;">
+
+              <label for="faqQuestionTitle">Question title</label>
+              <input id="faqQuestionTitle" type="text" />
+
+              <label for="faqQuestionAnswer">Answer</label>
+              <textarea id="faqQuestionAnswer" rows="4"></textarea>
+
+              <label for="faqQuestionCategory">Category</label>
+              <select id="faqQuestionCategory">
+                <option value="evisas">eVisas</option>
+                <option value="visas">Visas</option>
+                <option value="housing">Housing</option>
+                <option value="taxes">Taxes</option>
+                <option value="legal">Legal</option>
+                <option value="general" selected>General</option>
+              </select>
+
+              <button type="submit" class="btn">Add FAQ to FAQ page</button>
+              <p id="adminFaqMessage" class="muted small"></p>
+            </form>
+
+            <h3 style="margin-top:1rem;">Existing FAQ Questions</h3>
+            <div id="adminFaqList"></div>
+          </div>
+
+          <!-- LOCATION MANAGEMENT (EMBASSY FINDER) -->
+          <div class="card admin-locations-card" style="margin-top:1rem;">
+            <h2>Embassy & Legal Advice Locations</h2>
+            <p class="muted small">
+              Add locations that appear in the Embassy Finder. You can add embassies or
+              legal advice centres (e.g. Citizens Advice).
+            </p>
+
+            <form id="adminLocationForm" style="display:grid; gap:0.6rem; margin-top:0.5rem;">
+              <label for="locationType">Type</label>
+              <select id="locationType">
+                <option value="embassy" selected>Embassy</option>
+                <option value="advice">Legal advice centre</option>
+              </select>
+
+              <label for="locationCountry">Country</label>
+              <input id="locationCountry" type="text" placeholder="e.g. United Kingdom, Pakistan" />
+
+              <label for="locationName">Name</label>
+              <input id="locationName" type="text" placeholder="e.g. Pakistan High Commission / Citizens Advice" />
+
+              <label for="locationCity">City</label>
+              <input id="locationCity" type="text" placeholder="e.g. London" />
+
+              <label for="locationAddress">Address</label>
+              <input id="locationAddress" type="text" placeholder="e.g. 34–36 Lowndes Square, SW1X 9JN" />
+
+              <label for="locationPhone">Phone (optional)</label>
+              <input id="locationPhone" type="text" placeholder="+44 ..." />
+
+              <label for="locationQuery">Map search (optional)</label>
+              <input id="locationQuery" type="text"
+                     placeholder="If empty, we'll use name + city (e.g. Pakistan High Commission London)" />
+
+              <button type="submit" class="btn">Add location to Embassy Finder</button>
+              <p id="adminLocationMessage" class="muted small"></p>
+            </form>
+
+            <h3 style="margin-top:1rem;">Existing custom locations</h3>
+            <div id="adminLocationList"></div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

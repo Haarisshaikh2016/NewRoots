@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>NewRoots - Games</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Scripts -->
+  <script defer src="auth.js"></script>
+  <script defer src="navbar.js"></script>
+  <script defer src="games.js"></script>
+</head>
+
+<body data-theme="light" data-protected-page="true">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="sidebar">
+    <h3>Navigation</h3>
+
+    <a href="index.html">Forum</a>
+    <a href="faq.html">FAQ</a>
+    <a href="embassy.html">Embassy Finder</a>
+    <a href="visa.html" data-protected="true">Visa Tracker</a>
+    <a href="games.html" data-protected="true" aria-current="page">Games</a>
+    <a href="documents.html" data-protected="true">Documents</a>
+    <a href="generator.html" data-protected="true">Doc Generator</a>
+    <a href="avatars.html" data-protected="true">Edit Avatar</a>
+    <a href="admin.html" data-protected="true">Admin</a>
+  </div>
+
+  <!-- TOP NAVBAR -->
+ <nav class="nr-nav">
+    <div class="nr-nav-inner">
+
+      <!-- Hamburger -->
+      <div id="hamburgerBtn" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Logo -->
+      <a class="brand" href="index.html">NewRoots</a>
+
+      <!-- Search bar -->
+      <div class="top-search">
+        <input id="navSearch" type="text" placeholder="Search pages…">
+      </div>
+
+      <!-- Right side -->
+      <div class="auth">
+        <button id="themeToggle" class="theme-toggle-btn">Switch to light mode</button>
+
+        <!-- SINGLE avatar circle used by nav.js -->
+        <div class="nav-user" id="navUser">
+          <div class="nav-avatar" id="navAvatar"></div>
+        </div>
+
+        <!-- Orange Profile/Login button (auth.js can change text & href) -->
+        <a class="login-link" href="login.html" id="authRight">Profile</a>
+      </div>
+
+    </div>
+  </nav>
+  <!-- ===================== PAGE CONTENT WRAPPER ===================== -->
+  <div id="pageContent" class="page-content">
+    <main class="site">
+
+      <!-- ===================== GAMES PAGE CONTENT ===================== -->
+      <section id="games">
+        <!-- Hero / intro card -->
+        <div class="card game-hero">
+          <div class="hero-copy">
+            <p class="eyebrow pill">Scenario-based legal quests</p>
+            <h2>Interactive Legal Games</h2>
+            <p class="hero-meta">
+              Pick a scenario tab, make decisions, and watch the story unfold.
+              Every correct legal move boosts your XP and stores what the UK law actually says.
+            </p>
+            <p class="hero-meta">
+              Each run ends with the exact sources (Citizens Advice, GOV.UK, ACAS, NHS) so you can read more.
+            </p>
+            <div class="xp-alert">
+              XP sync will hook into your NewRoots profile so these points top up your permanent total
+              once the backend endpoint is live.
+            </div>
+          </div>
+        </div>
+
+        <!-- XP summary / streak card -->
+        <div class="card xp-card">
+          <div class="xp-stack">
+            <p>Total XP earned today</p>
+            <strong id="xpTotal">0</strong>
+          </div>
+          <div class="xp-card-body">
+            <p>
+              Keep running scenarios to build your streak. Once the account
+              endpoint is ready, this total will merge with your permanent profile XP.
+            </p>
+          </div>
+        </div>
+
+        <!-- Category tiles  -->
+        <div id="categoryGrid" class="category-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================== GAME MODAL ===================== -->
+  <div id="gameModal" class="game-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="scenarioTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-body">
+      <article class="card modal-card">
+        <button class="modal-close" id="modalClose" aria-label="Close quiz">&times;</button>
+
+        <!-- Scenario panel (steps, options) -->
+        <div id="scenarioPanel" class="scenario-panel is-hidden">
+          <div class="scenario-header">
+            <img id="scenarioImage" src="" alt="Scenario illustration" loading="lazy" />
+            <div class="scenario-meta">
+              <span class="tag" id="scenarioTag">Scenario</span>
+              <h3 id="scenarioTitle"></h3>
+              <p id="scenarioIntro"></p>
+              <p class="session-xp">
+                Scenario XP (this run): <span id="scenarioSessionXp">0</span>
+              </p>
+            </div>
+          </div>
+          <div>
+            <h4 id="scenarioStepTitle"></h4>
+            <p id="scenarioPrompt"></p>
+            <div id="scenarioOptions" class="scenario-options"></div>
+            <div id="scenarioFeedback" class="scenario-feedback"></div>
+            <div id="scenarioActions" class="scenario-actions"></div>
+          </div>
+        </div>
+
+        <!-- Result / debrief panel -->
+        <div id="resultPanel" class="result-panel is-hidden">
+          <img id="resultImage" src="" alt="Result illustration">
+          <div class="result-meta">
+            <h3 id="resultTitle"></h3>
+            <p id="resultMessage"></p>
+            <p class="session-xp">
+              XP gained in this scenario: <span id="resultXpSession">0</span>
+            </p>
+            <p class="xp-note" id="xpSyncNote"></p>
+            <div id="sourcesBlock">
+              <p><strong>Sources consulted:</strong></p>
+              <ul id="resultSources" class="sources-list"></ul>
+            </div>
+            <div class="scenario-actions">
+              <button class="primary-btn" id="restartScenario">Replay scenario</button>
+              <button class="ghost-btn" id="backToCategories">Back to categories</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>NewRoots - FAQ</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Scripts -->
+  <script defer src="auth.js"></script>
+  <script defer src="faq.js"></script>
+  <script defer src="navbar.js"></script>
+</head>
+
+<body data-theme="light" data-protected-page="false">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="sidebar">
+    <h3>Navigation</h3>
+
+    <a href="index.html">Forum</a>
+    <a href="faq.html" aria-current="page">FAQ</a>
+    <a href="embassy.html">Embassy Finder</a>
+    <a href="visa.html" data-protected="true">Visa Tracker</a>
+    <a href="games.html" data-protected="true">Games</a>
+    <a href="documents.html" data-protected="true">Documents</a>
+    <a href="generator.html" data-protected="true">Doc Generator</a>
+    <a href="avatars.html" data-protected="true">Edit Avatar</a>
+    <a href="admin.html" data-protected="true">Admin</a>
+  </div>
+
+  <!-- TOP NAVBAR -->
+ <nav class="nr-nav">
+    <div class="nr-nav-inner">
+
+      <!-- Hamburger -->
+      <div id="hamburgerBtn" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Logo -->
+      <a class="brand" href="index.html">NewRoots</a>
+
+      <!-- Search bar -->
+      <div class="top-search">
+        <input id="navSearch" type="text" placeholder="Search pages…">
+      </div>
+
+      <!-- Right side -->
+      <div class="auth">
+        <button id="themeToggle" class="theme-toggle-btn">Switch to light mode</button>
+
+        <!-- SINGLE avatar circle used by nav.js -->
+        <div class="nav-user" id="navUser">
+          <div class="nav-avatar" id="navAvatar"></div>
+        </div>
+
+        <!-- Orange Profile/Login button (auth.js can change text & href) -->
+        <a class="login-link" href="login.html" id="authRight">Profile</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE CONTENT WRAPPER ===================== -->
+  <div id="pageContent" class="page-content">
+    <main class="site">
+
+      <!-- ===================== FAQ PAGE CONTENT ===================== -->
+      <section id="faq">
+
+        <h1 style="margin-bottom:20px; color:var(--blue);">
+          Frequently Asked Questions
+        </h1>
+
+        <!-- UPDATED: more categories in flat row -->
+        <div class="filters">
+          <button class="active" data-category="all">All</button>
+          <button data-category="evisas">eVisas</button>
+          <button data-category="housing">Housing</button>
+          <button data-category="taxes">Taxes</button>
+          <button data-category="visas">Visas</button>
+          <button data-category="legal">Legal</button>
+          <button data-category="general">General</button>
+        </div>
+
+        <div id="faq-list">
+
+          <!-- eVisas -->
+          <div class="faq-card" data-category="evisas">
+            <div class="faq-header">
+              <h3>How do I apply for an eVisa online?</h3>
+              <div class="votes">
+                <button class="vote-btn up">⬆</button>
+                <span class="score">12</span>
+                <button class="vote-btn down">⬇</button>
+              </div>
+            </div>
+            <div class="faq-body">
+              You can apply for an eVisa through your country's official immigration website.
+              Make sure to have your passport, a recent photo, and valid payment method ready before starting the application.
+            </div>
+          </div>
+
+          <div class="faq-card" data-category="evisas">
+            <div class="faq-header">
+              <h3>How long does it take to process an eVisa?</h3>
+              <div class="votes">
+                <button class="vote-btn up">⬆</button>
+                <span class="score">8</span>
+                <button class="vote-btn down">⬇</button>
+              </div>
+            </div>
+            <div class="faq-body">
+              Processing times vary by country, but most eVisas are approved within 3–7 business days.
+              Check your confirmation email or the government portal for status updates.
+            </div>
+          </div>
+
+          <!-- Housing -->
+          <div class="faq-card" data-category="housing">
+            <div class="faq-header">
+              <h3>What rights do tenants have if a landlord refuses repairs?</h3>
+              <div class="votes">
+                <button class="vote-btn up">⬆</button>
+                <span class="score">15</span>
+                <button class="vote-btn down">⬇</button>
+              </div>
+            </div>
+            <div class="faq-body">
+              Tenants have the right to live in a safe, well-maintained home. If repairs are ignored,
+              you can contact your local housing authority or file a complaint with the council.
+            </div>
+          </div>
+
+          <div class="faq-card" data-category="housing">
+            <div class="faq-header">
+              <h3>Can I end a rental agreement early?</h3>
+              <div class="votes">
+                <button class="vote-btn up">⬆</button>
+                <span class="score">6</span>
+                <button class="vote-btn down">⬇</button>
+              </div>
+            </div>
+            <div class="faq-body">
+              Review your tenancy agreement. Most require a notice period (usually 30–60 days).
+              If you have a fixed-term lease, you may need landlord consent or pay a break fee.
+            </div>
+          </div>
+
+          <!-- Taxes -->
+          <div class="faq-card" data-category="taxes">
+            <div class="faq-header">
+              <h3>Where can I find help filing my taxes?</h3>
+              <div class="votes">
+                <button class="vote-btn up">⬆</button>
+                <span class="score">10</span>
+                <button class="vote-btn down">⬇</button>
+              </div>
+            </div>
+            <div class="faq-body">
+              You can seek help from certified tax advisors, government tax helplines,
+              or community volunteer programs that assist with free tax filing.
+            </div>
+          </div>
+
+          <div class="faq-card" data-category="taxes">
+            <div class="faq-header">
+              <h3>What happens if I miss a tax payment?</h3>
+              <div class="votes">
+                <button class="vote-btn up">⬆</button>
+                <span class="score">9</span>
+                <button class="vote-btn down">⬇</button>
+              </div>
+            </div>
+            <div class="faq-body">
+              Missing a payment can result in penalties or interest.
+              Contact your local tax agency to arrange a payment plan before additional fees accumulate.
+            </div>
+          </div>
+
+          <!-- Admin-added FAQs will be appended here by faq.js -->
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

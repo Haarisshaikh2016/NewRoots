@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>NewRoots - Profile</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Scripts -->
+  <script defer src="auth.js"></script>
+  <script defer src="navbar.js"></script>
+</head>
+
+<body data-theme="light" data-protected-page="true">
+
+  <!-- ===================== REDDIT STYLE SIDEBAR ===================== -->
+  <div id="sidebar" class="sidebar">
+    <h3>Navigation</h3>
+
+<a href="index.html">Forum</a>
+<a href="faq.html">FAQ</a>
+<a href="embassy.html">Embassy Finder</a>
+
+    <a href="visa.html" data-protected="true">Visa Tracker</a>
+    <a href="avatars.html" data-protected="true">Edit Avatar</a>
+    <a href="games.html" data-protected="true">Games</a>
+    <a href="documents.html" data-protected="true">Documents</a>
+    <a href="generator.html" data-protected="true">Doc Generator</a>
+    <a href="admin.html" data-protected="true">Admin</a>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="nr-nav">
+    <div class="nr-nav-inner">
+
+      <!-- Hamburger -->
+      <div id="hamburgerBtn" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Logo -->
+      <a class="brand" href="index.html">NewRoots</a>
+
+      <!-- Search bar -->
+      <div class="top-search">
+        <input id="navSearch" type="text" placeholder="Search pages…">
+      </div>
+
+      <!-- Right side -->
+      <div class="auth">
+        <button id="themeToggle" class="theme-toggle-btn">Switch to light mode</button>
+
+        <!-- SINGLE avatar circle used by nav.js -->
+        <div class="nav-user" id="navUser">
+          <div class="nav-avatar" id="navAvatar"></div>
+        </div>
+
+        <!-- Orange Profile/Login button (auth.js can change text & href) -->
+        <a class="login-link" href="login.html" id="authRight">Profile</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE CONTENT WRAPPER ===================== -->
+  <div id="pageContent" class="page-content">
+    <main class="site">
+
+      <!-- ===================== PROFILE PAGE CONTENT ===================== -->
+      <section id="profile">
+        <div class="card">
+
+          <h2>Profile</h2>
+
+<ul class="profile-list">
+
+  <li>
+    <strong>First name:</strong>
+    <span id="pFirstDisplay"></span>
+    <button class="edit-btn" data-field="name">✏️</button>
+  </li>
+
+  <li>
+    <strong>Surname:</strong>
+    <span id="pLastDisplay"></span>
+    <button class="edit-btn" data-field="surname">✏️</button>
+  </li>
+
+  <li>
+    <strong>Phone:</strong>
+    <span id="pPhoneDisplay"></span>
+    <button class="edit-btn" data-field="phone">✏️</button>
+  </li>
+
+  <li>
+    <strong>Email:</strong>
+    <span id="pEmailDisplay"></span>
+    <button class="edit-btn" disabled style="opacity:0.4; cursor:not-allowed;">✖</button>
+  </li>
+
+  <li>
+    <strong>University:</strong>
+    <span id="pUniDisplay"></span>
+    <button class="edit-btn" data-field="university">✏️</button>
+  </li>
+
+  <li>
+    <strong>Member since:</strong>
+    <span id="pSinceDisplay"></span>
+    <button class="edit-btn" disabled style="opacity:0.4; cursor:not-allowed;">✖</button>
+  </li>
+
+  <div class="profile-field">
+  <label for="languageSelect">Preferred Language</label>
+  <select id="languageSelect" class="input">
+    <option value="en" selected>English</option>
+    <option value="ur">Urdu</option>
+    <option value="ar">Arabic</option>
+    <option value="fr">French</option>
+    <option value="es">Spanish</option>
+  </select>
+</div>
+
+
+</ul>
+
+
+<!-- place where edit box appears -->
+<div id="editArea"></div>
+
+<p id="profileMessage" class="muted small" style="margin-top:10px;"></p>
+
+<button id="logoutBtn" class="btn-outline" type="button">Logout</button>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  // load from REAL keys used by your app
+  const users = JSON.parse(localStorage.getItem("users") || "[]");
+  const currentEmail = localStorage.getItem("currentUser");
+
+  const user = users.find(u => u.email === currentEmail);
+  if (!user) return;
+
+  // Fill fields
+pFirstDisplay.textContent = user.name;
+pLastDisplay.textContent = user.surname;
+pPhoneDisplay.textContent = user.phone || "Not set";
+pEmailDisplay.textContent = user.email;
+pUniDisplay.textContent = user.university || "Not set";
+pSinceDisplay.textContent = user.since || "2025";
+
+
+  // Edit buttons
+  document.querySelectorAll(".edit-btn[data-field]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const field = btn.dataset.field;
+      const value = user[field] || "";
+
+      editArea.innerHTML = `
+        <div class="card slim" style="margin-top:1rem;">
+          <h3>Edit ${field}</h3>
+          <input id="editValue" type="text" value="${value}" />
+          <div style="margin-top:0.5rem; display:flex; gap:0.5rem;">
+            <button id="saveBtn" class="btn">Save</button>
+            <button id="cancelBtn" class="btn-outline">Cancel</button>
+          </div>
+        </div>
+      `;
+
+      // Save
+      document.getElementById("saveBtn").onclick = () => {
+        const newVal = document.getElementById("editValue").value.trim();
+
+        user[field] = newVal;
+
+        // save using REAL KEY
+        localStorage.setItem("users", JSON.stringify(users));
+
+if (field === "name") pFirstDisplay.textContent = newVal;
+if (field === "surname") pLastDisplay.textContent = newVal;
+if (field === "phone") pPhoneDisplay.textContent = newVal;
+if (field === "university") pUniDisplay.textContent = newVal;
+
+
+        profileMessage.textContent = "Profile updated!";
+        editArea.innerHTML = "";
+      };
+
+      // Cancel
+      document.getElementById("cancelBtn").onclick = () => {
+        editArea.innerHTML = "";
+      };
+    });
+  });
+  nrWireLogoutButton();
+});
+</script>
+
+
+
+
+</body>
+
+</html>

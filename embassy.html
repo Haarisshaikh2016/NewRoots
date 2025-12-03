@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>NewRoots - Embassy Finder</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Scripts -->
+  <script defer src="auth.js"></script>
+  <script defer src="embassy.js"></script>
+  <script defer src="navbar.js"></script>
+</head>
+
+<body data-theme="light" data-protected-page="false">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="sidebar">
+    <h3>Navigation</h3>
+
+    <a href="index.html">Forum</a>
+    <a href="faq.html">FAQ</a>
+    <a href="embassy.html" aria-current="page">Embassy Finder</a>
+    <a href="visa.html" data-protected="true">Visa Tracker</a>
+    <a href="games.html" data-protected="true">Games</a>
+    <a href="documents.html" data-protected="true">Documents</a>
+    <a href="generator.html" data-protected="true">Doc Generator</a>
+    <a href="avatars.html" data-protected="true">Edit Avatar</a>
+    <a href="admin.html" data-protected="true">Admin</a>
+  </div>
+
+  <!-- TOP NAVBAR -->
+ <nav class="nr-nav">
+    <div class="nr-nav-inner">
+
+      <!-- Hamburger -->
+      <div id="hamburgerBtn" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Logo -->
+      <a class="brand" href="index.html">NewRoots</a>
+
+      <!-- Search bar -->
+      <div class="top-search">
+        <input id="navSearch" type="text" placeholder="Search pages…">
+      </div>
+
+      <!-- Right side -->
+      <div class="auth">
+        <button id="themeToggle" class="theme-toggle-btn">Switch to light mode</button>
+
+        <!-- SINGLE avatar circle used by nav.js -->
+        <div class="nav-user" id="navUser">
+          <div class="nav-avatar" id="navAvatar"></div>
+        </div>
+
+        <!-- Orange Profile/Login button (auth.js can change text & href) -->
+        <a class="login-link" href="login.html" id="authRight">Profile</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- PAGE CONTENT -->
+  <div id="pageContent" class="page-content">
+    <main class="site">
+
+      <section id="embassy">
+        <div class="section">
+
+          <h1>Embassy & Legal Advice Finder</h1>
+          <p class="muted small">
+            Find embassies and legal advice centres near you. This is a demo and does not replace
+            official government information.
+          </p>
+
+          <div class="notice">
+            We do our best to keep this information up to date, but you should always double-check
+            addresses and opening hours on official websites before travelling.
+          </div>
+
+          <!-- Search + filters toolbar -->
+          <div class="embassy-toolbar">
+            <input id="embassySearchInput" class="input" type="search"
+                   placeholder="Search by country, city, or name…" />
+            <button id="embassySearchBtn" class="btn" type="button">Search</button>
+            <button id="embassyClearBtn" class="btn-outline" type="button">Clear</button>
+          </div>
+
+          <!-- TYPE FILTERS (reusing FAQ filter idea) -->
+          <div class="filters embassy-filters">
+            <button class="active" data-type="all">All</button>
+            <button data-type="embassy">Embassies</button>
+            <button data-type="advice">Legal advice</button>
+          </div>
+
+          <div class="map-placeholder">
+            <div class="map-watermark">Map placeholder</div>
+          </div>
+
+          <div id="embassyList" class="embassy-list"></div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

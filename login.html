@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>NewRoots - Login</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script defer src="auth.js"></script>
+  <script defer src="navbar.js"></script>
+</head>
+
+<body data-theme="light" data-protected-page="false">
+
+<div id="sidebar" class="sidebar">
+  <h3>Navigation</h3>
+<a href="index.html">Forum</a>
+<a href="faq.html">FAQ</a>
+<a href="embassy.html">Embassy Finder</a>
+
+<a href="visa.html" data-protected="true">Visa Tracker</a>
+<a href="games.html" data-protected="true" >Games</a>
+<a href="documents.html" data-protected="true" >Documents</a>
+<a href="generator.html" data-protected="true">Doc Generator</a>
+<a href="admin.html" data-protected="true" >Admin</a>
+</div>
+
+<nav class="nr-nav">
+  <div class="nr-nav-inner">
+    <div id="hamburgerBtn" class="hamburger"><span></span><span></span><span></span></div>
+    <a class="brand" href="index.html">NewRoots</a>
+    <div class="top-search"><input id="navSearch" type="text" placeholder="Search pages…"></div>
+    <div class="auth">
+      <button id="themeToggle" class="theme-toggle-btn">Dark</button>
+      <a class="login-link" href="login.html" id="authRight">Login</a>
+    </div>
+  </div>
+</nav>
+
+<div id="pageContent" class="page-content">
+  <main class="site">
+
+<section id="login">
+  <div class="card">
+    <h2>Login</h2>
+
+    <label>Email</label>
+    <input type="email" id="loginEmail" placeholder="user@brunel.ac.uk" />
+
+    <label>Password</label>
+    <input type="password" id="loginPassword" placeholder="Password" />
+
+    <button id="Login-btn" class="btn" onclick="loginForm()">Login</button>
+
+    <label class="check" style="margin-top: 8px;">
+  <input type="checkbox" id="rememberMe" />
+  Remember me
+</label>
+
+
+    <button type="button" class="btn-outline" id="forgotPasswordBtn" style="margin-top:10px;">
+  Forgot Password?
+</button>
+
+
+    <details class="register-pane">
+      <summary>Don’t have an account? Register</summary>
+
+      <div class="reg-body">
+
+<label>First name</label>
+<input type="text" id="reg_first" placeholder="Enter first name" />
+
+<label>Surname</label>
+<input type="text" id="reg_last" placeholder="Enter surname" />
+
+<label>Phone number</label>
+<input type="text" id="reg_phone" placeholder="Optional" />
+
+<label>Email</label>
+<input type="email" id="reg_email" placeholder="email@example.com" />
+
+<label>Password</label>
+<input type="password" id="reg_password" minlength="8" />
+
+<label>Re-type password</label>
+<input type="password" id="reg_password2" minlength="8" />
+
+<label class="check">
+  <input type="checkbox" id="reg_tos" /> I agree to Terms
+</label>
+
+<button type="button" class="btn-outline" onclick="submitForm()">Register</button>
+
+
+      </div>
+    </details>
+  </div>
+</section>
+
+  </main>
+</div>
+
+</body>
+</html>
